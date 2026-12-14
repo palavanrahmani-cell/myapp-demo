@@ -1,0 +1,41 @@
+
+name: MyApp CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Check application file
+        run: |
+          test -s index.html
+          echo "Application file exists."
+
+      - name: Check HTML heading
+        run: |
+          grep -q "<h1>" index.html
+          echo "HTML heading found."
+
+      - name: Check application title
+        run: |
+          grep -q "<title>" index.html
+          echo "Application title found."
+
+      - name: Complete pipeline
+        run: echo "All application checks passed!"
